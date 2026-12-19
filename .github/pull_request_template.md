@@ -9,6 +9,8 @@
 ## Checklist
 
 - [ ] Example is the smallest one that teaches the point
-- [ ] Claims are sourced or explicitly labelled unsourced
+- [ ] Every claim/example is labelled Sourced / Illustrative / Unverified
+- [ ] Sourced items link to anthropics/rattle
+- [ ] Nothing claimed as compiled unless verified (platform + commit noted)
 - [ ] No credentials, tokens, or personal data included
 - [ ] Links checked
