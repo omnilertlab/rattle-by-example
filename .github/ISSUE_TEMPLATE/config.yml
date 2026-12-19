@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Learn Rattle on the live site
+    url: https://rattle.omnilert.tech/
+    about: Read the chapters and try the interactive Proof Trail playground before opening an issue.
+  - name: Upstream Rattle language
+    url: https://github.com/anthropics/rattle
+    about: Compiler bugs and language questions belong upstream; this repo is examples and teaching material only.
