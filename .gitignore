@@ -1,0 +1,15 @@
+# Build artefacts
+target/
+*.rlib
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and local env
+*.log
+.env
+.env.*
+!.env.example
