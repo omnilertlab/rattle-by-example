@@ -183,8 +183,8 @@ This is the friendly way in: <b>one small, honest example at a time.</b></p>
 <a class="btn" href="#chapters">📚 Read the chapters</a>
 </div>
 <div class="stats">
-<div class="stat"><b><span data-count="10">0</span></b><span>Chapters</span></div>
-<div class="stat"><b><span data-count="230">0</span>k+</b><span>Mathlib theorems</span></div>
+<div class="stat"><b><span data-count="10">10</span></b><span>Chapters</span></div>
+<div class="stat"><b><span data-count="230">230</span>k+</b><span>Mathlib theorems</span></div>
 <div class="stat"><b>1.5×</b><span>Verified zlib speed</span></div>
 <div class="stat"><b><span data-count="0">0</span></b><span>Runtime bounds checks</span></div>
 <div class="stat"><b>100%</b><span>Claims labelled</span></div>
@@ -537,13 +537,8 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
 /* counters */
 document.querySelectorAll("[data-count]").forEach(function(el){
- var target=+el.dataset.count;
- if(reduced||target===0){el.textContent=target;return;}
- var t0=null;
- function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1);
-  el.textContent=Math.round(target*(1-Math.pow(1-p,3)));
-  if(p<1)requestAnimationFrame(step);}
- requestAnimationFrame(step);
+ /* Final values are in the HTML; JS never resets them to a misleading zero. */
+ el.textContent=el.dataset.count;
 });
 /* active nav */
 var links={};document.querySelectorAll("nav a.nl").forEach(function(a){links[a.getAttribute("href").slice(1)]=a;});
