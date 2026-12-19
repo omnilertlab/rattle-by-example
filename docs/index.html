@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Learn Rattle — What Is Rattle? Interactive Guide & Playground | Rattle by Example</title>
-<meta name="description" content="Learn Rattle, Anthropic's verified programming language: what Rattle is, contracts, AnTT specs and proofs — with a free interactive 3D playground, 10 chapters, cheat sheet and exercises for studying Rattle.">
+<meta name="description" content="Learn Rattle, Anthropic's verified programming language: what Rattle is, contracts, AnTT specs and proofs — with a free interactive Break the Proof game, 10 chapters, cheat sheet and exercises for studying Rattle.">
 <meta name="theme-color" content="#0a0906">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rattle by Example — Rust, but the compiler asks you to prove it">
@@ -261,11 +261,12 @@ No runtime check. No panic path. <b>The proof is the check.</b></p>
 </div></section>
 
 <section id="play"><div class="wrap">
-<p class="kicker reveal">// interactive playground · three.js</p>
-<h2 class="reveal d1">Learn Rattle by playing<br>with the proof itself.</h2>
+<p class="kicker reveal">// interactive playground · break the proof</p>
+<h2 class="reveal d1">Break the proof.<br>Then fix it like Rattle.</h2>
 <p class="lead reveal d2"><b>What is Rattle?</b> Anthropic's research language where Rust-like code carries a
-machine-checked proof. Studying Rattle is easiest by touch: spin the 3D proof trail, open all
-<b>10 lessons</b>, break every contract yourself — and watch exactly why the compiler says no.
+machine-checked proof. Studying Rattle is easiest by touch: play <b>Break the Proof</b> —
+9 broken programs, one strict compiler, and a lesson beside every level. Pick a patch,
+hit <b>Compile &amp; Prove</b>, and watch exactly which obligation fails — or turns green.
 Simple words first, real syntax second, honest labels always.</p>
 <style>
 .pg{margin-top:36px;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:linear-gradient(160deg,#171208,#0d0b07 60%);box-shadow:0 40px 110px rgba(0,0,0,.6)}
@@ -278,13 +279,55 @@ Simple words first, real syntax second, honest labels always.</p>
 .pg-tab:hover{color:#fff;transform:translateY(-2px)}
 .pg-tab.on{background:linear-gradient(135deg,var(--amber),var(--coral));color:#1a1206;border-color:transparent}
 .pg-tab.done::after{content:" ✓";color:var(--green);font-weight:900}.pg-tab.on.done::after{color:#1a1206}
-.pg-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:0}
+.pg-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:0}
 @media(max-width:900px){.pg-grid{grid-template-columns:1fr}}
-.pg-stage{position:relative;min-height:480px;cursor:grab;touch-action:none}
-.pg-stage:active{cursor:grabbing}
-.pg-stage canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
-.pg-tip{position:absolute;left:16px;bottom:16px;right:16px;pointer-events:none;background:rgba(10,9,6,.78);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:13px 17px;font-size:14.5px;color:var(--muted)}
-.pg-tip b{color:#fff}
+/* Break the Proof game */
+.btp{position:relative;padding:24px 24px 22px;overflow:hidden;background:radial-gradient(520px 300px at 15% 0,rgba(255,180,84,.12),transparent),radial-gradient(420px 260px at 100% 100%,rgba(126,231,135,.08),transparent)}
+.btp.shake{animation:btpShake .5s var(--ease)}
+@keyframes btpShake{0%,100%{transform:none}18%{transform:translateX(-9px)}36%{transform:translateX(8px)}54%{transform:translateX(-6px)}72%{transform:translateX(4px)}}
+.btp-hud{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.btp-chip{font-family:ui-monospace,monospace;font-size:13px;font-weight:700;border:1px solid var(--line);background:rgba(10,9,6,.65);border-radius:999px;padding:7px 13px;color:var(--muted)}
+.btp-chip b{color:var(--amber)} .btp-chip .hearts{color:var(--red);letter-spacing:2px}
+.btp-map{display:flex;align-items:center;gap:0;margin:4px 2px 20px}
+.btp-seg{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 13px ui-monospace,monospace;border:2px solid var(--line);background:var(--panel);color:var(--faint);transition:.35s var(--ease);z-index:1}
+.btp-seg.cur{border-color:var(--amber);color:#1a1206;background:linear-gradient(135deg,var(--amber),var(--coral));transform:scale(1.22);box-shadow:0 0 0 6px rgba(255,180,84,.14)}
+.btp-seg.win{border-color:var(--green);background:var(--green);color:#06130a}
+.btp-link{flex:1;height:3px;background:var(--line);border-radius:3px}.btp-link.win{background:var(--green)}
+.btp-kicker{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--coral);font-weight:800}
+.btp h3{margin:6px 0 8px;font-size:29px;letter-spacing:-.02em;line-height:1.12}
+.btp-mission{color:var(--muted);margin:0 0 14px}.btp-mission b{color:var(--text)}
+.btp-attack{display:inline-block;font-family:ui-monospace,monospace;font-size:13.5px;background:rgba(255,123,114,.1);border:1px solid rgba(255,123,114,.45);color:#ffb4ab;border-radius:10px;padding:8px 13px;margin-bottom:16px}
+.btp-code{position:relative;background:#0a0805;border:1px solid var(--line);border-radius:16px;padding:18px 20px;font-family:ui-monospace,monospace;font-size:14.5px;line-height:1.8;overflow-x:auto;white-space:pre;margin:0 0 18px}
+.btp-code::after{content:"";position:absolute;left:0;right:0;top:-40%;height:38%;background:linear-gradient(rgba(126,231,135,0),rgba(126,231,135,.16),rgba(126,231,135,0));opacity:0;pointer-events:none}
+.btp-code.scanning::after{opacity:1;animation:btpScan 1s var(--ease)}
+@keyframes btpScan{to{top:110%}}
+.btp-pick{font-weight:800;margin:0 0 10px}.btp-pick span{color:var(--faint);font-weight:600;font-size:14px}
+.btp-patches{display:grid;gap:10px}
+.btp-patch{text-align:left;border:1px solid var(--line);background:linear-gradient(150deg,var(--panel2),var(--panel));color:var(--text);border-radius:16px;padding:14px 17px;cursor:pointer;transition:.25s var(--ease);font:inherit;width:100%}
+.btp-patch:hover:not(:disabled){transform:translateY(-2px);border-color:var(--amber)}
+.btp-patch code{display:block;font-size:14px;line-height:1.65;white-space:pre-wrap;color:#ffd9a0}
+.btp-patch small{display:block;color:var(--faint);margin-top:6px;font-size:13px}
+.btp-patch[aria-pressed="true"]{border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,180,84,.18);background:linear-gradient(150deg,rgba(255,180,84,.14),var(--panel))}
+.btp-patch:disabled{opacity:.42;cursor:not-allowed;text-decoration:line-through}
+.btp-patch.right{border-color:var(--green);box-shadow:0 0 0 3px rgba(126,231,135,.22)}
+.btp-actions{display:flex;gap:11px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.btp-compile{background:linear-gradient(135deg,var(--amber),var(--coral));color:#1a1206;border:0;font:900 16.5px system-ui;padding:15px 28px;border-radius:999px;cursor:pointer;transition:.3s var(--ease);box-shadow:0 16px 40px rgba(255,138,92,.28)}
+.btp-compile:hover:not(:disabled){transform:translateY(-2px) scale(1.02)}
+.btp-compile:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btp-compile.next{background:linear-gradient(135deg,var(--green),#4cc9a0)}
+.btp-term{margin-top:18px;background:#070604;border:1px solid var(--line);border-radius:16px;padding:17px 20px;font-family:ui-monospace,monospace;font-size:14.5px;line-height:1.9;min-height:104px}
+.btp-term .dim{color:var(--faint)} .btp-term .ok{color:var(--green);font-weight:800}
+.btp-term .bad{color:var(--red);font-weight:800} .btp-term .warn{color:var(--amber);font-weight:700}
+.btp-teach{margin-top:16px;border:1px solid rgba(126,231,135,.35);background:linear-gradient(160deg,rgba(126,231,135,.08),var(--panel));border-radius:16px;padding:18px 20px;display:none}
+.btp-teach.show{display:block;animation:btpPop .45s var(--ease)}
+@keyframes btpPop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.btp-teach h4{margin:0 0 8px;color:var(--green);font-size:16px}
+.btp-teach p{margin:7px 0;color:var(--muted);font-size:15px}.btp-teach b{color:var(--text)}
+.btp-teach code{color:#ffd9a0}
+.btp-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.btp-confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:3px;animation:btpFall 1.5s var(--ease) forwards}
+@keyframes btpFall{to{transform:translateY(760px) rotate(720deg);opacity:0}}
+@media(max-width:560px){.btp{padding:19px 16px}.btp-seg{width:24px;height:24px;font-size:11px}.btp h3{font-size:24px}}
 .pg-panel{border-left:1px solid var(--line);padding:26px 28px 24px;background:rgba(22,18,11,.55)}
 @media(max-width:900px){.pg-panel{border-left:0;border-top:1px solid var(--line)}}
 .pg-panel h3{margin:4px 0 8px;font-size:27px;letter-spacing:-.02em}
@@ -308,12 +351,31 @@ Simple words first, real syntax second, honest labels always.</p>
 .seo-faq{margin-top:34px}
 </style>
 <div class="pg reveal d2" id="pg">
-<div class="pg-top"><b>🐍 Rattle Playground</b><span class="hint">drag to orbit · scroll-free · click a glowing node · ← → keys switch lesson</span><span class="pg-xp" id="pgXp">0 / 10 proved</span></div>
+<div class="pg-top"><b>🐍 Rattle Playground</b><span class="hint">pick a patch → Compile &amp; Prove → learn why · ← → keys switch lesson</span><span class="pg-xp" id="pgXp">0 / 10 proved</span></div>
 <div class="pg-bar"><i id="pgBar"></i></div>
 <div class="pg-tabs" id="pgTabs" role="tablist" aria-label="Rattle lessons"></div>
 <div class="pg-grid">
-<div class="pg-stage" id="pgStage" aria-label="3D proof trail. Use the lesson tabs for an accessible equivalent.">
-<div class="pg-tip" id="pgTip"><b>The proof trail.</b> Ten lessons orbit one idea: code + contract + proof. Pick a node.</div>
+<div class="btp" id="btp" aria-label="Break the Proof game">
+<div class="btp-hud">
+<span class="btp-chip">⭐ score <b id="btpScore">0</b></span>
+<span class="btp-chip">🔥 streak <b id="btpStreak">0</b></span>
+<span class="btp-chip"><span class="hearts" id="btpHearts">♥♥♥</span></span>
+<span class="btp-chip" id="btpLevelChip">level 1 / 9</span>
+</div>
+<div class="btp-map" id="btpMap" aria-hidden="true"></div>
+<p class="btp-kicker" id="btpKicker"></p>
+<h3 id="btpTitle"></h3>
+<p class="btp-mission" id="btpMission"></p>
+<span class="btp-attack" id="btpAttack"></span>
+<pre class="btp-code" id="btpCode"></pre>
+<p class="btp-pick">Choose your patch <span>— only one actually proves</span></p>
+<div class="btp-patches" id="btpPatches" role="group" aria-label="Patch choices"></div>
+<div class="btp-actions">
+<button class="btp-compile" id="btpCompile" type="button" disabled>⚙ Compile &amp; Prove</button>
+<button class="pg-btn" id="btpHint" type="button">💡 Hint</button>
+</div>
+<div class="btp-term" id="btpTerm" role="status" aria-live="polite"></div>
+<div class="btp-teach" id="btpTeach"></div>
 </div>
 <div class="pg-panel">
 <p class="pg-tag" id="pgTag"></p><h3 id="pgTitle"></h3><p class="pg-plain" id="pgPlain"></p>
@@ -322,7 +384,7 @@ Simple words first, real syntax second, honest labels always.</p>
 <div class="pg-out" id="pgOut" role="status" aria-live="polite"></div>
 <div class="pg-nav"><button class="pg-btn" id="pgPrev" type="button">← Prev</button><span class="pg-count" id="pgCount"></span><span class="sp"></span><button class="pg-btn go" id="pgNext" type="button">Next lesson →</button></div>
 </div></div></div>
-<p class="lead reveal" style="margin-top:22px;font-size:16px">Finished the trail? You now know the whole shape of Rattle:
+<p class="lead reveal" style="margin-top:22px;font-size:16px">Finished the game? You now know the whole shape of Rattle:
 contracts, specs in AnTT, proof tactics, operator obligations, ghost invariants, linear types — and the honest limits.
 Then read the <a href="#chapters">10 chapters</a> for depth. <span style="color:var(--faint)">(Interactive models, labelled 🧪 illustrative — not the real toolchain.)</span></p>
 </div></section>
@@ -511,7 +573,6 @@ btn.addEventListener("click",function(){
 });
 })();
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 const $=id=>document.getElementById(id);
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -530,7 +591,7 @@ let cur=0;const done=new Set();
 const tabs=$("pgTabs");
 L.forEach((l,i)=>{const b=document.createElement("button");b.className="pg-tab";b.type="button";b.textContent=(i+1)+". "+l.t;b.setAttribute("role","tab");b.onclick=()=>go(i);tabs.appendChild(b);});
 function mark(i){done.add(i);$("pgXp").textContent=done.size+" / 10 proved";$("pgBar").style.width=Math.max(10,done.size*10)+"%";
-[...tabs.children].forEach((b,j)=>b.classList.toggle("done",done.has(j)));if(window.__pgDone)window.__pgDone(i);}
+[...tabs.children].forEach((b,j)=>b.classList.toggle("done",done.has(j)));}
 function out(html){$("pgOut").innerHTML=html;}
 function slider(id,label,min,max,val){return '<div class="pg-row"><label for="'+id+'">'+label+'</label><input id="'+id+'" type="range" min="'+min+'" max="'+max+'" value="'+val+'" style="flex:1;accent-color:var(--amber)"><output id="'+id+'o">'+val+'</output></div>';}
 const W={
@@ -540,24 +601,24 @@ hello(el){el.innerHTML='<div class="pg-btns"><button class="pg-btn" id="hA" aria
   if(r)mark(0);};
  $("hA").onclick=()=>set(false);$("hB").onclick=()=>set(true);set(false);},
 max(el){el.innerHTML=slider("pmx","x : u8",0,255,42)+slider("pmy","y : u8",0,255,137);
- const u=()=>{const x=+$("pmx").value,y=+$("pmy").value;$("pmxo").textContent=x;$("pmyo").textContent=y;
-  out("max("+x+", "+y+") = <b>"+Math.max(x,y)+"</b><br>ensures { result ≡ larger "+x+" "+y+" } → <span class='ok'>✓ holds</span> <span class='dim'>(all 65,536 pairs, proved once)</span>");mark(1);};
- $("pmx").oninput=u;$("pmy").oninput=u;u();},
+ const u=act=>{const x=+$("pmx").value,y=+$("pmy").value;$("pmxo").textContent=x;$("pmyo").textContent=y;
+  out("max("+x+", "+y+") = <b>"+Math.max(x,y)+"</b><br>ensures { result ≡ larger "+x+" "+y+" } → <span class='ok'>✓ holds</span> <span class='dim'>(all 65,536 pairs, proved once)</span>");if(act)mark(1);};
+ $("pmx").oninput=()=>u(1);$("pmy").oninput=()=>u(1);u();},
 spec(el){el.innerHTML=slider("psx","x",0,20,7)+slider("psy","y",0,20,12);
- const u=()=>{const x=+$("psx").value,y=+$("psy").value;$("psxo").textContent=x;$("psyo").textContent=y;
-  out("spec says: larger "+x+" "+y+" ≡ <b>"+Math.max(x,y)+"</b><br>code returns: <b>"+Math.max(x,y)+"</b> → <span class='ok'>✓ code ≡ meaning</span>");mark(2);};
- $("psx").oninput=u;$("psy").oninput=u;u();},
+ const u=act=>{const x=+$("psx").value,y=+$("psy").value;$("psxo").textContent=x;$("psyo").textContent=y;
+  out("spec says: larger "+x+" "+y+" ≡ <b>"+Math.max(x,y)+"</b><br>code returns: <b>"+Math.max(x,y)+"</b> → <span class='ok'>✓ code ≡ meaning</span>");if(act)mark(2);};
+ $("psx").oninput=()=>u(1);$("psy").oninput=()=>u(1);u();},
 proof(el){let s=0;const steps=["goal: result ≡ larger x y","case x &lt; y → result = y, larger = y ✓","case x ≥ y → result = x, larger = x ✓","grind_qf closes the rest → <span class='ok'>✓ proved, zero goals left</span>"];
  el.innerHTML='<div class="pg-btns"><button class="pg-btn go" id="pProve">▶ Prove it, step by step</button></div>';out('<span class="dim">One goal. Press prove.</span>');
  $("pProve").onclick=()=>{out(steps.slice(0,++s).join("<br>"));if(s>=steps.length){mark(3);$("pProve").textContent="↻ Again";s=0;}};},
 ops(el){let op="add";el.innerHTML='<div class="pg-btns">'+[["add","a + b"],["idx","a[i]"],["div","a / b"]].map(o=>'<button class="pg-btn" data-op="'+o[0]+'" aria-pressed="'+(o[0]==="add")+'">'+o[1]+'</button>').join("")+"</div>"+slider("poa","a / index",0,300,200)+slider("pob","b / length",0,300,100);
- const u=()=>{const a=+$("poa").value,b=+$("pob").value;$("poao").textContent=a;$("pobo").textContent=b;let h="";
+ const u=act=>{const a=+$("poa").value,b=+$("pob").value;$("poao").textContent=a;$("pobo").textContent=b;let h="";
   if(op==="add")h=a+b<=255?"prove no overflow: "+a+" + "+b+" = "+(a+b)+" ≤ 255 → <span class='ok'>✓ compiles</span>":"prove no overflow: "+a+" + "+b+" = "+(a+b)+" &gt; 255 → <span class='bad'>✗ build fails</span> <span class='dim'>widen the type or prove a bound</span>";
   if(op==="idx")h=a<b?"prove in bounds: "+a+" &lt; "+b+" → <span class='ok'>✓ compiles, zero runtime check</span>":"prove in bounds: "+a+" &lt; "+b+" is false → <span class='bad'>✗ build fails</span> <span class='dim'>no bounds check exists to save you</span>";
   if(op==="div")h=b!==0?"prove b ≠ 0: b = "+b+" → <span class='ok'>✓ compiles</span>":"prove b ≠ 0: b = 0 → <span class='bad'>✗ build fails</span> <span class='dim'>division by zero is a compile-time question</span>";
-  out(h);if(h.includes("✓"))mark(4);};
- el.querySelectorAll("[data-op]").forEach(b=>b.onclick=()=>{op=b.dataset.op;el.querySelectorAll("[data-op]").forEach(x=>x.setAttribute("aria-pressed",x===b));u();});
- $("poa").oninput=u;$("pob").oninput=u;u();},
+  out(h);if(act&&h.includes("✓"))mark(4);};
+ el.querySelectorAll("[data-op]").forEach(b=>b.onclick=()=>{op=b.dataset.op;el.querySelectorAll("[data-op]").forEach(x=>x.setAttribute("aria-pressed",x===b));u(1);});
+ $("poa").oninput=()=>u(1);$("pob").oninput=()=>u(1);u();},
 even(el){let n=0;el.innerHTML='<div class="pg-btns"><button class="pg-btn go" id="e2">n += 2</button><button class="pg-btn warn" id="e1">n += 1</button><button class="pg-btn" id="eR">reset</button></div>';
  const u=ok=>out("n = <b>"+n+"</b> · ghost: Even "+n+" → "+(n%2===0?"<span class='ok'>✓ invariant holds</span>":"<span class='bad'>✗ cannot construct Even "+n+"</span> <span class='dim'>the proof breaks before the program runs</span>"));
  $("e2").onclick=()=>{n+=2;u();mark(5);};$("e1").onclick=()=>{n+=1;u();};$("eR").onclick=()=>{n=0;u();};u();},
@@ -587,83 +648,189 @@ function go(i){cur=(i+L.length)%L.length;const l=L[cur];
  [...tabs.children].forEach((b,j)=>{b.classList.toggle("on",j===cur);b.setAttribute("aria-selected",j===cur);});
  $("pgTag").textContent=l.tag;$("pgTitle").textContent=l.t;$("pgPlain").innerHTML=l.plain;$("pgCode").textContent=l.code;
  $("pgCount").textContent="lesson "+(cur+1)+" / 10";
- $("pgTip").innerHTML="<b>"+l.t+".</b> "+l.tag.split("·")[1]+" — drag to orbit, click any node to jump.";
- W[l.w]($("pgWidget"));if(window.__pgGo)window.__pgGo(cur);}
+ W[l.w]($("pgWidget"));}
 $("pgPrev").onclick=()=>go(cur-1);$("pgNext").onclick=()=>go(cur+1);
 addEventListener("keydown",e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
  const r=$("pg").getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
  if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1);});
 go(0);
-/* ---- Three.js proof trail ---- */
-try{
- const THREE=await import("three");
- const stage=$("pgStage");
- const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,2));stage.prepend(renderer.domElement);
- const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x0d0b07,0.028);
- const cam=new THREE.PerspectiveCamera(52,1,0.1,100);cam.position.set(0,2.2,13.5);
- scene.add(new THREE.AmbientLight(0xffe0b3,1.1));
- const key=new THREE.PointLight(0xffb454,90);key.position.set(6,7,7);scene.add(key);
- const fill=new THREE.PointLight(0x7ee787,50);fill.position.set(-7,-4,5);scene.add(fill);
- const world=new THREE.Group();scene.add(world);
- /* core: rattle rings */
- const core=new THREE.Group();
- [1.15,0.82,0.52].forEach((r,i)=>{const ring=new THREE.Mesh(new THREE.TorusGeometry(r,0.075,20,90),
-  new THREE.MeshStandardMaterial({color:[0xffb454,0xff8a5c,0x7ee787][i],roughness:.25,metalness:.55,emissive:[0x442200,0x441a08,0x0a3316][i]}));
-  ring.rotation.set(i*1.05,i*0.7,0);core.add(ring);});
- const heart=new THREE.Mesh(new THREE.IcosahedronGeometry(0.34,1),
-  new THREE.MeshStandardMaterial({color:0xfff2d9,roughness:.15,metalness:.3,emissive:0x664411}));core.add(heart);world.add(core);
- /* lesson nodes on a helix */
- const nodes=[],pos=[];
- L.forEach((l,i)=>{const a=i/L.length*Math.PI*2*1.35,y=(i-(L.length-1)/2)*0.62;
-  const p=new THREE.Vector3(Math.cos(a)*4.4,y,Math.sin(a)*4.4);pos.push(p);
-  const m=new THREE.Mesh(new THREE.SphereGeometry(0.34,36,36),
-   new THREE.MeshStandardMaterial({color:l.c,roughness:.22,metalness:.45,emissive:l.c,emissiveIntensity:.22}));
-  m.position.copy(p);m.userData.i=i;world.add(m);nodes.push(m);
-  const halo=new THREE.Mesh(new THREE.TorusGeometry(0.52,0.022,12,60),
-   new THREE.MeshBasicMaterial({color:l.c,transparent:true,opacity:.55}));
-  halo.position.copy(p);halo.lookAt(0,y,0);world.add(halo);m.userData.halo=halo;
-  const spoke=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,y*0.35,0),p]),
-   new THREE.LineBasicMaterial({color:l.c,transparent:true,opacity:.28}));world.add(spoke);});
- const trail=new THREE.Line(new THREE.BufferGeometry().setFromPoints(
-  new THREE.CatmullRomCurve3(pos).getPoints(220)),
-  new THREE.LineBasicMaterial({color:0xffd9a0,transparent:true,opacity:.5}));world.add(trail);
- /* particles */
- const N=420,pp=new Float32Array(N*3);
- for(let i=0;i<N;i++){const r=6+Math.random()*7,a=Math.random()*Math.PI*2;
-  pp[i*3]=Math.cos(a)*r;pp[i*3+1]=(Math.random()-.5)*10;pp[i*3+2]=Math.sin(a)*r;}
- const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pp,3));
- const stars=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffcf99,size:.055,transparent:true,opacity:.75}));scene.add(stars);
- let targetRot=0,rot=0,drag=null,vel=reduced?0:0.0016,tilt=0.12,targetTilt=0.12;
- window.__pgGo=i=>{targetRot=-i/L.length*Math.PI*2*1.35+Math.PI/2;};
- window.__pgDone=i=>{nodes[i].material.emissiveIntensity=.85;};
- stage.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,moved:0};stage.setPointerCapture(e.pointerId);});
- stage.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-  drag.moved+=Math.abs(dx)+Math.abs(dy);targetRot+=dx*0.008;targetTilt=Math.max(-.55,Math.min(.75,targetTilt+dy*0.004));drag.x=e.clientX;drag.y=e.clientY;});
- stage.addEventListener("pointerup",e=>{const wasDrag=drag&&drag.moved>7;drag=null;if(wasDrag)return;
-  const r=renderer.domElement.getBoundingClientRect();
-  const v=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
-  const ray=new THREE.Raycaster();ray.setFromCamera(v,cam);
-  const hit=ray.intersectObjects(nodes)[0];if(hit)go(hit.object.userData.i);});
- function size(){const w=stage.clientWidth,h=Math.max(480,stage.clientHeight);
-  renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();}
- new ResizeObserver(size).observe(stage);size();
- let visible=true;new IntersectionObserver(es=>visible=es[0].isIntersecting).observe(stage);
- const clock=new THREE.Clock();
- (function loop(){requestAnimationFrame(loop);if(!visible)return;const t=clock.getElapsedTime();
-  if(!drag&&!reduced)targetRot+=vel;
-  rot+=(targetRot-rot)*0.055;tilt+=(targetTilt-tilt)*0.06;
-  world.rotation.y=rot;world.rotation.x=tilt;
-  core.rotation.y=t*0.45;core.rotation.x=Math.sin(t*0.6)*0.35;
-  heart.scale.setScalar(1+Math.sin(t*2.4)*0.12);
-  nodes.forEach((m,i)=>{const on=i===cur,s=on?1.55+Math.sin(t*4)*0.14:1;
-   m.scale.setScalar(m.scale.x+(s-m.scale.x)*0.12);
-   m.material.emissiveIntensity+=(((on?.95:done.has(i)?.8:.22))-m.material.emissiveIntensity)*0.1;
-   m.userData.halo.rotation.z=t*(on?1.6:.4);m.userData.halo.scale.setScalar(on?1.35:1);});
-  stars.rotation.y=t*0.016;cam.position.y=2.2+Math.sin(t*0.5)*0.25;cam.lookAt(0,0,0);
-  renderer.render(scene,cam);})();
- window.__pgGo(0);
-}catch(err){$("pgTip").innerHTML="<b>3D unavailable here</b> (WebGL or CDN blocked) — every lesson still works in the panel. That, too, is an honest label.";}
+/* ---- Break the Proof: the game ---- */
+const B=[
+{lesson:1,k:"Level 1 · contracts",t:"The lying max()",
+ mission:"This <b>max</b> promises the larger value — then always returns <code>x</code>. Tests might miss it. A proof cannot. <b>Fix the body so the contract becomes true for every input.</b>",
+ attack:"💥 counterexample: x = 3, y = 9 → returns 3, promised 9",
+ code:"#[total]\npub fn max(x: u8, y: u8) -> u8\n    ensures { result ≡ specs.larger x y }\n{\n    x   // ← the lie\n}",
+ obs:["terminates","never panics","result ≡ larger x y"],
+ patches:[
+  {c:"if x < y { y } else { x }",s:"branch on the comparison",ok:1},
+  {c:"if x < y { x } else { y }",s:"branch, but keep the smaller one",why:"That returns the <b>smaller</b> value. With x=3, y=9 it returns 3 — the exact counterexample that broke the original.",fail:2},
+  {c:"x + y",s:"just add them, bigger is better",why:"<code>x + y</code> can overflow u8 and is not <code>larger x y</code> anyway. Two obligations die at once.",fail:1}],
+ teach:"<b>The rule:</b> <code>ensures</code> is not a comment or a test — it is a theorem about <b>every</b> input. One counterexample (3, 9) is enough to reject the whole program.<br><b>In real Rattle:</b> this contract is ✅ sourced from Anthropic's guide. The proof splits into two cases — x &lt; y and x ≥ y — and <code>grind_qf</code> closes both.<br><b>Takeaway:</b> write the promise first; let the compiler hunt for counterexamples."},
+{lesson:4,k:"Level 2 · bounds",t:"The missing bounds check",
+ mission:"<code>Vec::at</code> has <b>no runtime bounds check at all</b> — the proof is the check. This caller never proved its index fits. <b>Make the call legal.</b>",
+ attack:"💥 counterexample: v.len() = 3, index = 7 → reads past the end",
+ code:"pub fn seventh(v: &Vec<u8>) -> u8 {\n    v.at(7)   // ← who proved 7 < v.len()?\n}",
+ obs:["index < length","no out-of-bounds read","result is v[7]"],
+ patches:[
+  {c:"requires { 7 < v.len().now }",s:"demand the proof from the caller",ok:1},
+  {c:"if 7 < v.len() { v.at(7) } else { 0 }",s:"add a runtime check, just in case",why:"Safe, but you changed the contract: callers now silently get <code>0</code> instead of a guarantee. Rattle's point is proving it <b>before</b> runtime — no check, no branch, no surprise default.",fail:2},
+  {c:"v.at(7 % v.len())",s:"wrap the index around",why:"Now you read a <b>different element</b> than promised, and if the vec is empty you invented a division-by-zero obligation too.",fail:2}],
+ teach:"<b>The rule:</b> <code>requires</code> moves the obligation to the caller, who must prove <code>index &lt; length</code> at compile time.<br><b>In real Rattle:</b> ✅ sourced — this is the famous example. Zero runtime checks, zero panic path, because an unproven index simply does not compile.<br><b>Takeaway:</b> in Rattle you don't check bounds. You <b>prove</b> them."},
+{lesson:4,k:"Level 3 · overflow",t:"255 + 1 = build failure",
+ mission:"In most languages <code>200 + 100</code> in a <code>u8</code> wraps or panics at runtime. In Rattle, <code>+</code> creates an obligation: <b>prove it cannot overflow.</b>",
+ attack:"💥 counterexample: a = 200, b = 100 → 300 does not fit in u8",
+ code:"pub fn add(a: u8, b: u8) -> u8 {\n    a + b   // ← prove: a + b ≤ 255 ?\n}",
+ obs:["a + b ≤ 255","result ≡ a + b","never panics"],
+ patches:[
+  {c:"(a as u16) + (b as u16)  →  u16",s:"widen the type so it always fits",ok:1},
+  {c:"a.wrapping_add(b)",s:"let it wrap, quietly",why:"Wrapping makes 200 + 100 = 44. The arithmetic obligation passes, but <code>result ≡ a + b</code> is now false — you proved the wrong theorem.",fail:1},
+  {c:"if a > 0 { a + b } else { b }",s:"guard it with a check",why:"a = 200 passes your guard and still overflows. A check that doesn't imply the bound proves nothing.",fail:0}],
+ teach:"<b>The rule:</b> every operator asks a question. <code>a + b</code> asks: <i>can you prove no overflow?</i> Widening to <code>u16</code> makes the answer trivially yes (max 510).<br><b>Alternatives that also prove:</b> <code>requires { a + b ≤ 255 }</code>, or saturating arithmetic with a spec that says so.<br><b>Takeaway:</b> choose types that make proofs easy."},
+{lesson:4,k:"Level 4 · division",t:"Divide by zero, at compile time",
+ mission:"<code>a / b</code> asks one question: <b>prove b ≠ 0</b>. This function accepts any <code>b</code> — including the fatal one.",
+ attack:"💥 counterexample: b = 0 → division by zero",
+ code:"pub fn ratio(a: u8, b: u8) -> u8 {\n    a / b   // ← prove: b ≠ 0 ?\n}",
+ obs:["b ≠ 0","result ≡ a / b","never panics"],
+ patches:[
+  {c:"requires { b ≠ 0 }",s:"make non-zero part of the contract",ok:1},
+  {c:"a / (b + 1)",s:"shift it so it is never zero",why:"Clever, but now the result is <code>a / (b+1)</code>, not <code>a / b</code>. You dodged the obligation by changing the meaning — and b = 255 overflows the +1.",fail:1},
+  {c:"if b == 0 { a } else { a / b }",s:"return a when b is zero",why:"No crash — but the spec never said ratio(a, 0) = a. Silent defaults are how bugs get tenure. State it in <code>ensures</code> or require b ≠ 0.",fail:1}],
+ teach:"<b>The rule:</b> partial operations (division, indexing) become total once their precondition is in the contract.<br><b>In real Rattle:</b> the caller who passes a literal <code>2</code> proves <code>2 ≠ 0</code> for free; the caller with a variable must do real work. That is the design.<br><b>Takeaway:</b> preconditions are documentation the compiler enforces."},
+{lesson:5,k:"Level 5 · ghost invariants",t:"Keep it even",
+ mission:"This counter carries a <b>ghost proof</b> that <code>n</code> is always even. Ghost state costs zero bytes — but it must stay true. <b>Which update keeps the invariant?</b>",
+ attack:"💥 counterexample: n = 4, then n += 1 → Even 5 cannot be constructed",
+ code:"struct Counter { n: u8, ghost even: Even n }\n\nfn bump(c: &mut Counter) {\n    c.n += ???   // keep Even n true\n}",
+ obs:["Even n before","Even n after","ghost costs 0 bytes"],
+ patches:[
+  {c:"c.n += 2",s:"even + 2 stays even",ok:1},
+  {c:"c.n += 1",s:"just one step",why:"Even + 1 = odd. There is no proof term of type <code>Even 5</code>, so the struct cannot be rebuilt — the program is rejected before it runs.",fail:1},
+  {c:"c.n += 3",s:"three steps, still moving",why:"Even + 3 = odd, same wall. Only even increments preserve an even invariant.",fail:1}],
+ teach:"<b>The rule:</b> an <b>invariant</b> is a promise about state that every operation must re-establish. <code>Even</code> here is ✅ sourced from the guide's ghost-field example.<br><b>Why ghost?</b> The proof exists only during checking — erased before codegen, so safety is literally free at runtime.<br><b>Takeaway:</b> model the property in the type; let updates prove they preserve it."},
+{lesson:6,k:"Level 6 · linear types",t:"Spend the coin once",
+ mission:"A <b>linear</b> token can be used exactly once — like a coin. This code spends it twice. Double-spend should be <i>unrepresentable</i>.",
+ attack:"💥 counterexample: spend(token); spend(token); → second use of a consumed value",
+ code:"let token: Token = mint();\nspend(token);\nspend(token);   // ← token is gone\n",
+ obs:["token used ≥ 1 time","token used ≤ 1 time","no double-spend"],
+ patches:[
+  {c:"spend(token);  // once, then it is gone",s:"delete the second spend",ok:1},
+  {c:"let copy = token.clone(); spend(token); spend(copy);",s:"clone the coin first",why:"If linear values could be cloned, the guarantee would be theatre. Linear types have no <code>Copy</code> and no clone — that restriction <i>is</i> the feature.",fail:1},
+  {c:"spend(token); spend(token); // trust me",s:"comment it away",why:"Comments prove nothing. The second <code>spend</code> still names a consumed value, and the checker still says no.",fail:1}],
+ teach:"<b>The rule:</b> linear = <b>exactly once</b>. Not zero (leaks), not twice (double-spend, use-after-free).<br><b>Where it shines:</b> file handles that must close, transactions that must commit or roll back, capabilities that must not duplicate.<br><b>Takeaway:</b> some bugs should not be checked — they should be impossible to write."},
+{lesson:3,k:"Level 7 · termination",t:"The loop that never ends",
+ mission:"<code>#[total]</code> means <b>always terminates, never panics</b>. This countdown counts <i>up</i>. The compiler needs a quantity that strictly decreases.",
+ attack:"💥 counterexample: n = 1 → 2 → 3 → … forever (and overflows)",
+ code:"#[total]\npub fn countdown(n: u8) -> u8 {\n    if n == 0 { 0 } else { countdown(n + 1) }\n}",
+ obs:["terminates","never panics","result ≡ 0"],
+ patches:[
+  {c:"countdown(n - 1)",s:"decrease toward the base case",ok:1},
+  {c:"countdown(n)",s:"recurse with the same n",why:"Same input, same call, forever. No decreasing measure exists, so termination is unprovable — correctly rejected.",fail:0},
+  {c:"loop { }  // with a timeout, probably",s:"hope it stops",why:"Hope is not a measure. <code>#[total]</code> demands a proof, and an empty loop has none.",fail:0}],
+ teach:"<b>The rule:</b> termination proofs need a <b>variant</b> — a natural number that strictly decreases each step. Here <code>n</code> itself works once you recurse on <code>n - 1</code>.<br><b>In real Rattle:</b> totality is what lets proofs reason about functions as mathematics instead of maybe-hanging programs.<br><b>Takeaway:</b> if it cannot finish, it cannot be proved. Design the decrease in."},
+{lesson:2,k:"Level 8 · specs",t:"Code vs meaning",
+ mission:"The spec says <code>larger</code>. The code computes <code>smaller</code>. Both are fine functions — they just disagree. <b>Align code and meaning.</b>",
+ attack:"💥 counterexample: x = 3, y = 9 → spec 9, code 3",
+ code:"-- spec (AnTT):  larger x y = if x < y then y else x\npub fn pick(x: u8, y: u8) -> u8\n    ensures { result ≡ specs.larger x y }\n{ if x < y { x } else { y } }  // smaller!",
+ obs:["spec is well-formed","code ≡ spec","result ≡ larger x y"],
+ patches:[
+  {c:"if x < y { y } else { x }",s:"make the code match the spec",ok:1},
+  {c:"ensures { result ≡ specs.smaller x y }",s:"rewrite the spec to match the code",why:"That proves — but you just weakened the promise to fit the bug. Specs are the source of truth; changing them to bless wrong code is how verified systems lie.",fail:2},
+  {c:"ensures { result ≤ 255 }",s:"promise something trivially true",why:"True, useless, and not what callers rely on. A weak spec proves easily and guarantees nothing.",fail:2}],
+ teach:"<b>The rule:</b> the <b>spec</b> (written in AnTT, ✅ <code>specs.larger</code> is sourced) defines meaning; code is one implementation of it. The proof is the bridge.<br><b>Professional habit:</b> review specs like contracts — a wrong spec, perfectly proved, is still wrong.<br><b>Takeaway:</b> prove the right theorem, not just a theorem."},
+{lesson:9,k:"Final boss · everything at once",t:"Ship the whole contract",
+ mission:"One function, three obligations: a precondition, a postcondition, and totality. <b>Pick the only version that proves all three.</b>",
+ attack:"💥 counterexamples waiting: b = 0 · result too big · loop forever",
+ code:"#[total]\npub fn halve(a: u8) -> u8\n    ensures { result * 2 ≤ a }\n{ ??? }",
+ obs:["terminates","never panics","result * 2 ≤ a"],
+ patches:[
+  {c:"a / 2",s:"divide by a non-zero literal",ok:1},
+  {c:"a / a",s:"divide by itself",why:"When a = 0 this is 0 / 0 — the b ≠ 0 obligation fails, and the result (1) breaks <code>result * 2 ≤ a</code> for small a.",fail:1},
+  {c:"a - 1",s:"subtract one, close enough",why:"For a = 0 this underflows; for a = 10 it gives 9, and 9 * 2 ≤ 10 is false. Close enough is not a proof.",fail:2}],
+ teach:"<b>The rule:</b> obligations compose. <code>a / 2</code> discharges all three at once: literal 2 ≠ 0, division terminates, and ⌊a/2⌋ * 2 ≤ a always.<br><b>You just did Rattle:</b> read a contract, hunt counterexamples, choose code that makes the proof go through. That loop is the whole language.<br><b>Next:</b> the 10 chapters go deep — then star the repo so the next learner finds this game."}];
+let lvl=0,score=0,streak=0,hearts=3,attempts=0,selected=-1,locked=false,won=false;
+const wonLevels=new Set();
+function hud(){$("btpScore").textContent=score;$("btpStreak").textContent=streak;
+ $("btpHearts").textContent="♥".repeat(hearts)+"♡".repeat(3-hearts);
+ $("btpLevelChip").textContent="level "+Math.min(lvl+1,B.length)+" / "+B.length;
+ const map=$("btpMap");map.innerHTML="";
+ B.forEach((_,i)=>{if(i){const l=document.createElement("span");l.className="btp-link"+(wonLevels.has(i-1)?" win":"");map.appendChild(l);}
+  const d=document.createElement("span");d.className="btp-seg"+(wonLevels.has(i)?" win":i===lvl?" cur":"");
+  d.textContent=wonLevels.has(i)?"✓":i+1;map.appendChild(d);});}
+function term(html){$("btpTerm").innerHTML=html;}
+function renderLevel(){
+ const b=B[lvl];attempts=0;selected=-1;locked=false;won=false;
+ $("btpKicker").textContent=b.k;$("btpTitle").textContent=b.t;
+ $("btpMission").innerHTML=b.mission;$("btpAttack").textContent=b.attack;
+ $("btpCode").textContent=b.code;$("btpTeach").className="btp-teach";$("btpTeach").innerHTML="";
+ const box=$("btpPatches");box.innerHTML="";
+ b.patches.forEach((pt,i)=>{const btn=document.createElement("button");btn.type="button";btn.className="btp-patch";
+  btn.setAttribute("aria-pressed","false");
+  btn.innerHTML="<code></code><small></small>";btn.querySelector("code").textContent=pt.c;btn.querySelector("small").textContent=pt.s;
+  btn.onclick=()=>{if(locked)return;selected=i;
+   [...box.children].forEach((x,j)=>x.setAttribute("aria-pressed",j===i));
+   $("btpCompile").disabled=false;
+   term('<span class="dim">$ rattle check</span>  patch '+(i+1)+' selected — hit <b>Compile &amp; Prove</b>.');};
+  box.appendChild(btn);});
+ const c=$("btpCompile");c.disabled=true;c.className="btp-compile";c.textContent="⚙ Compile & Prove";
+ term('<span class="dim">$ rattle check</span>  waiting for a patch…<br><span class="dim">obligations:</span> '+b.obs.join(" · "));
+ go(b.lesson);hud();}
+function confetti(){if(reduced)return;const w=document.createElement("div");w.className="btp-confetti";
+ const cols=["#ffb454","#ff8a5c","#7ee787","#79c0ff","#c792ea"];
+ for(let i=0;i<42;i++){const p=document.createElement("i");
+  p.style.left=Math.random()*100+"%";p.style.background=cols[i%cols.length];
+  p.style.animationDelay=(Math.random()*0.35)+"s";p.style.transform="rotate("+(Math.random()*360)+"deg)";w.appendChild(p);}
+ $("btp").appendChild(w);setTimeout(()=>w.remove(),2200);}
+$("btpHint").onclick=()=>{const b=B[lvl];
+ term('<span class="warn">💡 hint:</span> read the counterexample first — the right patch is the one that makes <b>that exact input</b> impossible or correct. Then check every obligation: '+b.obs.join(" · ")+".");};
+$("btpCompile").onclick=()=>{
+ const c=$("btpCompile");
+ if(won){if(lvl<B.length-1){lvl++;renderLevel();}else finish();return;}
+ if(selected<0||locked)return;
+ const b=B[lvl],pt=b.patches[selected];locked=true;c.disabled=true;
+ $("btpCode").classList.remove("scanning");void $("btpCode").offsetWidth;$("btpCode").classList.add("scanning");
+ const lines=['<span class="dim">$ rattle check</span>  parsing… ok'];
+ term(lines.join("<br>"));
+ b.obs.forEach((o,i)=>{setTimeout(()=>{
+   const fail=!pt.ok&&i===(pt.fail??b.obs.length-1);
+   lines.push(fail?'<span class="bad">✗ '+o+'</span>':'<span class="ok">✓ '+o+'</span>');
+   term(lines.join("<br>"));
+   if(i===b.obs.length-1)setTimeout(()=>verdict(b,pt,lines),reduced?0:380);
+  },reduced?0:420*(i+1));});};
+function verdict(b,pt,lines){
+ const c=$("btpCompile");attempts++;
+ if(pt.ok){
+  won=true;wonLevels.add(lvl);streak++;
+  const pts=attempts===1?100:attempts===2?60:30,bonus=streak>=3?25:0;
+  score+=pts+bonus;mark(b.lesson);confetti();
+  [...$("btpPatches").children].forEach((x,j)=>{x.disabled=j!==selected;if(j===selected)x.classList.add("right");});
+  lines.push('<span class="ok">✓✓ PROVED</span>  +'+pts+(bonus?' <span class="warn">+'+bonus+' streak bonus</span>':'')+' pts'+(streak>=3?'  🔥 streak x'+streak:''));
+  term(lines.join("<br>"));
+  const t=$("btpTeach");t.innerHTML="<h4>🎓 Why that proved — the lesson</h4><p>"+b.teach+"</p>";t.className="btp-teach show";
+  c.disabled=false;c.className="btp-compile next";
+  c.textContent=lvl<B.length-1?"Next level →":"🏆 Finish the game";
+ }else{
+  streak=0;hearts--;
+  $("btp").classList.remove("shake");void $("btp").offsetWidth;$("btp").classList.add("shake");
+  const btn=$("btpPatches").children[selected];btn.disabled=true;btn.setAttribute("aria-pressed","false");
+  lines.push('<span class="bad">✗ BUILD FAILED</span>  '+pt.why);
+  if(hearts<=0){hearts=3;lines.push('<span class="warn">♥ compiler refills your hearts — learning mode, keep going.</span>');}
+  else lines.push('<span class="dim">Pick another patch. The counterexample is your teacher.</span>');
+  term(lines.join("<br>"));selected=-1;locked=false;c.disabled=true;
+ }
+ hud();}
+function finish(){
+ const rank=score>=800?"🏆 Proof Master":score>=550?"🥈 Contract Smith":"🥉 Proof Apprentice";
+ $("btpKicker").textContent="game complete";$("btpTitle").textContent=rank;
+ $("btpMission").innerHTML="You broke — and fixed — <b>"+wonLevels.size+" / "+B.length+" proofs</b> for <b>"+score+" points</b>. Contracts, bounds, overflow, ghost invariants, linear types, termination and specs: that is the whole shape of Rattle.";
+ $("btpAttack").textContent="✓ every obligation discharged";
+ $("btpCode").textContent="// you now read code the Rattle way:\n// promise first, counterexample second,\n// proof always.";
+ $("btpPatches").innerHTML='<a class="btp-patch" href="#chapters" style="text-decoration:none"><code>📚 Read the 10 chapters</code><small>go from game intuition to real depth</small></a><a class="btp-patch" href="https://github.com/omnilertlab/rattle-by-example" style="text-decoration:none"><code>★ Star rattle-by-example</code><small>help the next learner find this</small></a>';
+ const t=$("btpTeach");t.innerHTML="<h4>🎓 What you actually learned</h4><p><b>requires</b> = caller proves it. <b>ensures</b> = function promises it. <b>#[total]</b> = always finishes. Operators create obligations; ghost state is free; linear values are spent once; specs define meaning. <b>That is Rattle.</b></p>";t.className="btp-teach show";
+ term('<span class="ok">✓✓ ALL PROVED</span>  final score <b>'+score+'</b> — shake the rattle! 🐍');
+ const c=$("btpCompile");c.disabled=false;c.className="btp-compile next";c.textContent="↻ Play again";
+ won=false;c.onclick=()=>{lvl=0;score=0;streak=0;hearts=3;wonLevels.clear();c.onclick=compileHandler;renderLevel();};
+ confetti();hud();}
+const compileHandler=$("btpCompile").onclick;
+renderLevel();
 </script>
 </body>
 </html>
