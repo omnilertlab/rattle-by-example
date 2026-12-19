@@ -1,6 +1,8 @@
+<p align="center"><img src="assets/banner.svg" alt="Rattle by Example — learn Anthropic Rattle through contracts and proofs" width="100%"></p>
+
 <div align="center">
 
-# 🐍 Rattle by Example
+# Rattle by Example
 
 ### Learn Anthropic's verified language the way humans actually learn: one small, honest example at a time.
 
