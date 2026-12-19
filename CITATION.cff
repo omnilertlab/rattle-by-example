@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this guide in teaching, writing, or research, please cite it as below."
+title: "Rattle by Example"
+abstract: "An example-first guide to Anthropic Rattle contracts and AnTT proofs, with sourced, illustrative, and unverified examples labelled honestly."
+type: software
+authors:
+  - name: "OmniLertLab"
+    website: "https://omnilert.tech"
+repository-code: "https://github.com/omnilertlab/rattle-by-example"
+url: "https://rattle.omnilert.tech"
+date-released: "2026-12-19"
+license: Apache-2.0
+keywords:
+  - rattle
+  - formal-verification
+  - contracts
+  - proofs
+  - anthropic
