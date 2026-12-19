@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rattle by Example — Learn Anthropic's verified language</title>
+<meta name="description" content="Learn Anthropic Rattle one small, honest example at a time: contracts, specs, proofs, invariants and the honest limits.">
+<style>
+:root{--bg:#0b0e14;--panel:#121826;--panel2:#171f31;--text:#e8ecf4;--muted:#9aa7bd;--accent:#ffb454;--green:#7ee787;--purple:#c792ea;--blue:#79c0ff;--red:#ff7b72;--border:#26314a;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#2a2140 0,transparent 60%),radial-gradient(800px 450px at 0 0,#12303a 0,transparent 55%),var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--blue)}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:rgba(11,14,20,.75);border-bottom:1px solid var(--border)}
+nav{display:flex;gap:18px;align-items:center;padding:14px 0;flex-wrap:wrap}
+nav b{margin-right:auto}nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--text)}
+.hero{padding:84px 0 40px;text-align:center}
+.badge{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:4px 14px;color:var(--accent);font-size:14px;animation:pop .7s var(--ease) both}
+h1{font-size:clamp(40px,7vw,72px);line-height:1.05;margin:22px 0 12px;animation:rise .8s var(--ease) both}
+h1 .shake{display:inline-block;animation:shake 2.4s ease-in-out infinite;transform-origin:70% 70%}
+.lede{color:var(--muted);font-size:clamp(18px,2.6vw,22px);max-width:680px;margin:0 auto;animation:rise .8s .12s var(--ease) both}
+.cta{display:flex;gap:12px;justify-content:center;margin:30px 0 8px;flex-wrap:wrap;animation:rise .8s .24s var(--ease) both}
+.btn{background:var(--accent);color:#1a1206;font-weight:700;padding:12px 24px;border-radius:12px;text-decoration:none;transition:transform .2s var(--ease)}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.term{max-width:680px;margin:44px auto 0;text-align:left;background:#0d1117;border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:rise .9s .35s var(--ease) both}
+.term .bar{padding:10px 16px;border-bottom:1px solid var(--border);color:var(--muted);font-size:13px}
+.term pre{margin:0;padding:20px;overflow-x:auto;font-size:15px;line-height:1.7;min-height:190px}
+.k{color:var(--red)}.f{color:var(--purple)}.s{color:var(--green)}.c{color:#6b7a90;font-style:italic}.n{color:var(--accent)}
+.cursor{display:inline-block;width:9px;height:1.1em;background:var(--accent);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+.proofline{padding:14px 20px;border-top:1px solid var(--border);color:var(--green);font-family:ui-monospace,monospace;font-size:14px;opacity:0;transition:opacity .6s var(--ease)}
+.proofline.on{opacity:1}
+section{padding:56px 0 8px}
+h2{font-size:clamp(28px,4vw,40px);margin:0 0 8px}
+.sub{color:var(--muted);max-width:700px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.labels{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px;transition:transform .25s var(--ease),border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.chapter{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:28px;margin:18px 0}
+.chapter .num{color:var(--accent);font-family:ui-monospace,monospace;font-size:14px;letter-spacing:.12em}
+.chapter h3{margin:6px 0 8px;font-size:26px}
+.chapter p{color:var(--muted);margin:8px 0}
+.chapter pre{background:#0d1117;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto;font-size:14px;line-height:1.65}
+.takeaway{border-left:3px solid var(--green);padding:6px 14px;color:var(--text)!important;background:rgba(126,231,135,.06);border-radius:0 10px 10px 0}
+.warn{border-left-color:var(--accent);background:rgba(255,180,84,.07)}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+td,th{border-bottom:1px solid var(--border);padding:9px 10px;text-align:left}th{color:var(--muted)}
+.demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:24px}
+footer{padding:70px 0 50px;text-align:center;color:var(--muted)}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--green));width:0;z-index:20}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+@keyframes shake{0%,88%,100%{transform:rotate(0)}90%{transform:rotate(14deg)}93%{transform:rotate(-10deg)}96%{transform:rotate(6deg)}}
+@keyframes blink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header><div class="wrap"><nav>
+<b>🐍 Rattle by Example</b>
+<a href="#tour">60-second tour</a><a href="#chapters">Chapters</a><a href="#limits">Honest limits</a>
+<a href="https://github.com/omnilertlab/rattle-by-example">GitHub ⭐</a>
+</nav></div></header>
+
+<div class="wrap">
+<div class="hero">
+<span class="badge">Anthropic research preview · published 17 Dec 2026</span>
+<h1>Rust, but the compiler<br>asks you to <span class="shake">prove it.</span></h1>
+<p class="lede">Learn Rattle the way humans actually learn: one small, honest example at a time. Contracts, specs and proofs — explained simply, labelled truthfully.</p>
+<div class="cta">
+<a class="btn" href="#chapters">Start learning ↓</a>
+<a class="btn ghost" href="https://github.com/anthropics/rattle">Official Rattle</a>
+</div>
+<div class="term" id="tour">
+<div class="bar">max.rt — the first contract in Anthropic's own guide ✅ Sourced</div>
+<pre><code id="typed"></code><span class="cursor"></span></pre>
+<div class="proofline" id="proofline">✓ proved: never panics · always terminates · result = the larger of x and y</div>
+</div>
+<p class="sub" style="margin:26px auto 0">Read it out loud: <em>“max never panics, always terminates, and its result equals the larger of x and y — and the build fails until that is proved.”</em></p>
+</div>
+
+<section class="reveal">
+<h2>Why this exists</h2>
+<p class="sub">AI now writes a lot of our code. Reading every line no longer scales as a safety check. Rattle's bet: code should carry a machine-checked proof that it does what it claims — verified, in Anthropic's words, “all the way down to their executable's bytes running on the target processor.” This page unwraps that dense research repo slowly.</p>
+<div class="labels">
+<div class="card"><h3>✅ Sourced</h3><p>Quoted or paraphrased from <code>anthropics/rattle</code> at commit <code>3237c14</code>, with a link.</p></div>
+<div class="card"><h3>🧪 Illustrative</h3><p>Written by us following the guide's rules — plausible, but not compiled or proved.</p></div>
+<div class="card"><h3>⚠️ Unverified</h3><p>We could not confirm it upstream. Treat it as a question, not a fact.</p></div>
+</div>
+<p class="sub">Trust is the whole point of Rattle, so this guide labels its own claims. Nothing here is claimed as compiled unless quoted from upstream — the compiler targets x86-64 Linux and bootstrapping takes hours.</p>
+</section>
+
+<section id="chapters">
+<h2 class="reveal">The 8 chapters</h2>
+<p class="sub reveal">Each one is short, example-first, and ends with the one idea to keep. Full text lives in the repo.</p>
+
+<article class="chapter reveal"><div class="num">CHAPTER 1</div><h3>Hello, proof</h3>
+<p>Rattle is a Rust-like, dependently-typed language where functions carry contracts and the build fails until they are proved. If you know Rust — ownership, borrows, structs, enums, traits, async — you already know the shape. The difference: <em>“Rattle asks for a proof wherever the type system can't show that code is safe.”</em></p>
+<p>Not ready for proofs? Start with the Rust dialect (<code>#![dialect(Rust)]</code>): overflows panic like Rust, and Rattle proves memory safety, often with no handwritten proof. That shows safety — not yet correctness. Correctness is the next rung.</p>
+<pre><code><span class="c">// 🧪 Illustrative — printing is I/O, so main is unconfined</span>
+<span class="n">#[unconfined]</span>
+<span class="k">fn</span> <span class="f">main</span>() { <span class="f">println!</span>(<span class="s">"Hello, proof!"</span>); }</code></pre>
+<p class="takeaway">Keep this: most languages say hello by printing. Rattle says hello by proving.</p>
+<p><a href="https://github.com/omnilertlab/rattle-by-example/blob/main/chapters/01-hello-proof.md">Read chapter 1 →</a></p></article>
+
+<article class="chapter reveal"><div class="num">CHAPTER 2</div><h3>Contracts</h3>
+<p>A contract states what a function assumes and guarantees. It never runs — the compiler turns it into proof obligations.</p>
+<table><tr><th>Syntax</th><th>Meaning</th></tr>
+<tr><td><code>requires { P }</code></td><td>Every verified caller must prove P. Nothing checks it at run time.</td></tr>
+<tr><td><code>ensures { Q }</code></td><td>Q holds if the function returns.</td></tr>
+<tr><td><code>#[never_panics]</code></td><td>The function doesn't panic.</td></tr>
+<tr><td><code>#[total]</code></td><td>Doesn't panic and terminates; total code does no I/O.</td></tr>
+<tr><td><code>#[unconfined]</code></td><td>May exit and do any I/O, such as <code>println!</code></td></tr></table>
+<pre><code><span class="c">// ✅ Sourced — a Vec accessor with NO bounds check</span>
+<span class="n">#[total]</span>
+<span class="k">pub fn</span> <span class="f">at</span>(&amp;self, index: usize) -&gt; &amp;T
+    <span class="k">requires</span> { index &lt; length self.now }
+    <span class="k">ensures</span> { specs.IsAt self.now index result.now }</code></pre>
+<p class="takeaway">Keep this: the bounds check is gone because the proof replaced it. Callers who can't prove the index is in bounds simply don't compile.</p>
+<p><a href="https://github.com/omnilertlab/rattle-by-example/blob/main/chapters/02-contracts.md">Read chapter 2 →</a></p></article>
+
+<article class="chapter reveal"><div class="num">CHAPTER 3</div><h3>Specs: the vocabulary</h3>
+<p>Contracts can't call Rattle functions. Their vocabulary lives in <code>specs/</code>, written in <strong>AnTT</strong> — Anthropic's proof assistant, in the family of Agda and Lean. A crate has <code>src/</code> (code + contracts), <code>specs/</code> (definitions), <code>proofs/</code> (proofs) and <code>lemmas/</code> (shareable proofs).</p>
+<pre><code><span class="c">-- ✅ Sourced — what "larger" means, in AnTT</span>
+abbrev pub larger : ℕ → ℕ → ℕ
+larger x y = cond (ltb x y) y x</code></pre>
+<p>Notation: <code>≡</code> equals · <code>×</code> and · <code>⊎</code> or · <code>→</code> implies · <code>ℕ</code> naturals · <code>ℤ</code> integers.</p>
+<p class="takeaway">Keep this: contracts talk about math, code talks about bytes. A <code>u8</code> is a natural number; a <code>Vec</code> is a list.</p>
+<p><a href="https://github.com/omnilertlab/rattle-by-example/blob/main/chapters/03-specs.md">Read chapter 3 →</a></p></article>
+
+<article class="chapter reveal"><div class="num">CHAPTER 4</div><h3>Proofs</h3>
+<p>For most safe code the compiler handles memory reasoning and leaves you <strong>goals</strong>: facts to prove, printed with everything known at that point. A proof is a value of a generated record type — proving is like filling in a struct, one field per goal. Tactics like <code>grind_qf</code> search for proofs from equalities and arithmetic.</p>
+<pre><code><span class="c">// ✅ Sourced — state a fact once, use it later</span>
+<span class="k">let</span> (left, right) = (a / <span class="n">2</span>, b / <span class="n">2</span>);
+<span class="f">prove!</span> { left + right &lt; <span class="n">256</span> };
+left + right</code></pre>
+<p>Two escape hatches: write <code>?</code> anywhere in a proof and the build prints what it needs there; and a default tactic in <code>proofs/Lib.antt</code> is tried on every goal you haven't proved. Loops need an invariant; termination needs a measure that always decreases.</p>
+<p class="takeaway">Keep this: you rarely prove everything by hand — you guide the compiler through the interesting parts.</p>
+<p><a href="https://github.com/omnilertlab/rattle-by-example/blob/main/chapters/04-proofs.md">Read chapter 4 →</a></p></article>
+
+<article class="chapter reveal"><div class="num">CHAPTER 5</div><h3>Operators that ask questions</h3>
+<p>Rattle doesn't check overflow or bounds at run time. Each operator creates a proof obligation instead:</p>
+<table><tr><th>You write</th><th>You prove</th></tr>
+<tr><td><code>a + b</code>, <code>a - b</code>, <code>a * b</code></td><td>It doesn't overflow</td></tr>
+<tr><td><code>a / b</code>, <code>a % b</code></td><td><code>b</code> isn't zero, quotient doesn't overflow</td></tr>
+<tr><td><code>a[i]</code></td><td><code>i</code> is in bounds</td></tr>
+<tr><td><code>n as u8</code></td><td>The number fits</td></tr>
+<tr><td><code>f32</code>/<code>f64</code> arithmetic</td><td>The result isn't NaN</td></tr></table>
+<p>Want wrapping? Say so: <code>wrapping_add</code>. The defaults are strict because the language would rather ask than assume.</p>
+<p class="takeaway">Keep this: in Rust, <code>a + b</code> on <code>u8</code> panics in debug and wraps in release. In Rattle the question is answered at build time, for every input — or the build fails.</p>
+<p><a href="https://github.com/omnilertlab/rattle-by-example/blob/main/chapters/05-operators.md">Read chapter 5 →</a></p></article>
+
+<article class="chapter reveal"><div class="num">CHAPTER 6</div><h3>Invariants &amp; models</h3>
+<p>Types can have contracts too. An <strong>invariant</strong> is a fact kept true for every value of a type; a <strong>model</strong> is the mathematical value contracts see.</p>
+<pre><code><span class="c">// ✅ Sourced — a type that can never hold an odd number</span>
+<span class="n">#[derive(Drop)]</span>
+<span class="k">pub struct</span> Even {
+    n: u8,
+    <span class="k">ghost</span> even: { n % <span class="n">2</span> ≡ <span class="n">0</span> },
+}</code></pre>
+<p>The <code>even</code> field is a <strong>ghost field</strong>: it exists only in proofs. Whoever creates an <code>Even</code> must prove it; whoever holds one may assume it.</p>
+<p class="takeaway">Keep this: not “shouldn't hold an odd number”, not “tests say it doesn't” — it cannot compile otherwise. A type that carries its own receipt.</p>
+<p><a href="https://github.com/omnilertlab/rattle-by-example/blob/main/chapters/06-invariants-models.md">Read chapter 6 →</a></p></article>
+
+<article class="chapter reveal"><div class="num">CHAPTER 7</div><h3>Linear types &amp; panics</h3>
+<p>Three kinds of types: <strong>linear</strong> (the default — consume exactly once; falling out of scope is an error), <strong><code>Drop</code></strong> (affine, like most Rust types), and <strong><code>Copy</code></strong> (duplicable freely, no destructor). Generic code that drops a <code>T</code> needs a <code>T: Drop</code> bound.</p>
+<p>Panics abort — no unwinding, no destructors, <code>SIGILL</code>. That's why <code>#[total]</code> and <code>#[never_panics]</code> exist: “doesn't panic” is a theorem, not a hope. Bonus facts: monomorphization is optional, every type has a size, <code>Mutex&lt;T, Leveled&gt;</code> can prove deadlock-freedom, and SIMD operators need no proofs.</p>
+<p class="takeaway">Keep this: linearity makes “forgot to use it” a compile error, not a leak you find in production.</p>
+<p><a href="https://github.com/omnilertlab/rattle-by-example/blob/main/chapters/07-linear-types.md">Read chapter 7 →</a></p></article>
+
+<article class="chapter reveal" id="limits"><div class="num">CHAPTER 8</div><h3>The honest limits</h3>
+<p>A guide that only sells the dream would betray the language it teaches. Upstream itself says: <em>“Research preview. Not maintained and not accepting contributions… known holes… do not use either for production.”</em></p>
+<p>The surface language has no defined semantics yet, so compiling to MIR is trusted, not proved. The <code>rattle</code> executable isn't itself verified. Proofs end at a model of x86/Linux tested against real hardware, not proved equal to it. Missing: package manager, procedural macros, build scripts, <code>asm!</code>, <code>mmap</code> — and one target only: <strong>x86-64 Linux</strong>, in a Bazel monorepo.</p>
+<p class="takeaway warn">Keep this: learn it with eyes open. The direction is right and the demos are real — but this is a research preview, not a production tool.</p>
+<p><a href="https://github.com/omnilertlab/rattle-by-example/blob/main/chapters/08-limits.md">Read chapter 8 →</a></p></article>
+</section>
+
+<section class="reveal">
+<h2>What Rattle has already proved ✅</h2>
+<div class="demos">
+<div class="card"><h3>A verified compiler</h3><p>A small expression language to x86; the theorem says the emitted bytes print what the interpreter returns.</p></div>
+<div class="card"><h3>A verified zlib</h3><p>Whole-file decompression about 1.5× libdeflate in Anthropic's preliminary benchmark, inline AVX-512 included.</p></div>
+<div class="card"><h3>A verified ray tracer</h3><p>From physics over the reals down to SIMD.</p></div>
+<div class="card"><h3>Mathlib in AnTT</h3><p>Over 230,000 theorems translated and checked.</p></div>
+<div class="card"><h3>Linux on a formal x86 model</h3><p>Boots to a shell on four processors; GCC, Python, nginx and Doom run on it.</p></div>
+<div class="card"><h3>Try the real thing</h3><p><code>git clone https://github.com/anthropics/rattle</code> — you'll need x86-64 Linux. On a Mac, read along with us instead.</p></div>
+</div>
+</section>
+
+<footer>
+<p><a class="btn" href="https://github.com/omnilertlab/rattle-by-example">⭐ Star Rattle by Example</a></p>
+<p style="margin-top:26px">Apache-2.0, same as upstream. Code quoted from <code>anthropics/rattle</code> remains © 2026 Anthropic PBC.<br>
+Found a mistake? A sourced correction is the best PR there is.</p>
+</footer>
+</div>
+
+<script>
+const lines=[
+'<span class="n">#[total]</span>',
+'<span class="k">pub fn</span> <span class="f">max</span>(x: u8, y: u8) -&gt; u8',
+'    <span class="k">ensures</span> { result ≡ specs.larger x y }',
+'{',
+'    <span class="k">if</span> x &lt; y { y } <span class="k">else</span> { x }',
+'}'];
+const el=document.getElementById('typed'),proof=document.getElementById('proofline');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduced){el.innerHTML=lines.join('\n');proof.classList.add('on');}
+else{let i=0;const step=()=>{el.innerHTML=lines.slice(0,++i).join('\n');
+ if(i<lines.length)setTimeout(step,420);else setTimeout(()=>proof.classList.add('on'),500);};
+ setTimeout(step,600);}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(n=>io.observe(n));
+addEventListener('scroll',()=>{const h=document.documentElement;
+ document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+</script>
+</body>
+</html>
