@@ -96,6 +96,11 @@ That is a great first PR.
 | 6 | [Invariants & models](chapters/06-invariants-models.md) | Ghost fields, the `Even` type, `x.old` / `x.new` |
 | 7 | [Linear types & panics](chapters/07-linear-types.md) | Consume exactly once, `Drop`, `Copy`, aborting panics |
 | 8 | [The honest limits](chapters/08-limits.md) | Known holes, trusted frontend, what is missing |
+| 9 | [Cheat sheet & glossary](chapters/09-cheat-sheet.md) | Every term on one page, plus FAQ |
+| 10 | [Exercises](chapters/10-exercises.md) | Ten paper exercises, warm-ups to design |
+
+🌐 **Read it as a site:** [rattle.omnilert.tech](https://rattle.omnilert.tech) ·
+[mirror](https://omnilertlab.github.io/rattle-by-example/)
 
 ## Examples
 
