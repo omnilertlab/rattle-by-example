@@ -166,7 +166,7 @@ input[type=range]{flex:1;accent-color:var(--amber);height:6px;cursor:pointer}
 <a class="nl" href="#play">Playground</a>
 <a class="nl" href="#chapters">Chapters</a>
 <a class="nl" href="#demos">Demos</a>
-<a class="nl star" href="https://github.com/omnilertlab/rattle-by-example">★ Star on GitHub</a>
+<a class="star-cta nl star" href="https://github.com/login?return_to=%2Fomnilertlab%2Frattle-by-example">★ Star on GitHub</a>
 </nav></div></header>
 <main id="main">
 <div class="hero" id="top">
@@ -508,7 +508,7 @@ the reason a research preview got <b>tens of thousands of stars</b> in days.</p>
 <p class="lead reveal d2" style="margin:0 auto">If this guide saved you an hour in the research repo,
 a star helps the next person find it.</p>
 <div class="cta reveal d3">
-<a class="btn primary" href="https://github.com/omnilertlab/rattle-by-example">★ Star rattle-by-example</a>
+<a class="star-cta btn primary" href="https://github.com/login?return_to=%2Fomnilertlab%2Frattle-by-example">★ Star rattle-by-example</a>
 <a class="btn" href="https://github.com/anthropics/rattle">Visit official Rattle</a>
 </div>
 </div></div>
@@ -842,7 +842,7 @@ function finish(){
  $("btpMission").innerHTML="You broke — and fixed — <b>"+wonLevels.size+" / "+B.length+" proofs</b> for <b>"+score+" points</b>. Contracts, bounds, overflow, ghost invariants, linear types, termination and specs: that is the whole shape of Rattle.";
  $("btpAttack").textContent="✓ every obligation discharged";
  $("btpCode").textContent="// you now read code the Rattle way:\n// promise first, counterexample second,\n// proof always.";
- $("btpPatches").innerHTML='<a class="btp-patch" href="#chapters" style="text-decoration:none"><code>📚 Read the 10 chapters</code><small>go from game intuition to real depth</small></a><a class="btp-patch" href="https://github.com/omnilertlab/rattle-by-example" style="text-decoration:none"><code>★ Star rattle-by-example</code><small>help the next learner find this</small></a>';
+ $("btpPatches").innerHTML='<a class="btp-patch" href="#chapters" style="text-decoration:none"><code>📚 Read the 10 chapters</code><small>go from game intuition to real depth</small></a><a class="star-cta btp-patch" href="https://github.com/login?return_to=%2Fomnilertlab%2Frattle-by-example" style="text-decoration:none"><code>★ Star rattle-by-example</code><small>help the next learner find this</small></a>';
  const t=$("btpTeach");t.innerHTML="<h4>🎓 What you actually learned</h4><p><b>requires</b> = caller proves it. <b>ensures</b> = function promises it. <b>#[total]</b> = always finishes. Operators create obligations; ghost state is free; linear values are spent once; specs define meaning. <b>That is Rattle.</b></p>";t.className="btp-teach show";
  term('<span class="ok">✓✓ ALL PROVED</span>  final score <b>'+score+'</b> — shake the rattle! 🐍');
  const c=$("btpCompile");c.disabled=false;c.className="btp-compile next";c.textContent="↻ Play again";
@@ -941,6 +941,42 @@ pre.code,.btp-code,.pg-code,.term{max-width:100%}
 @media(hover:none){
  .card:hover,.label:hover,.demo:hover,.chap:hover{transform:none}
 }
+</style>
+
+<style id="star-cta-fx">
+a.star-cta{position:relative}
+a.star-cta .starIco,a.star-cta::first-letter{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+a.star-cta:hover .starIco,a.star-cta:focus-visible .starIco{transform:rotate(144deg) scale(1.45)}
+.star-spark{position:fixed;z-index:9999;pointer-events:none;color:#fbbf24;text-shadow:0 0 10px rgba(251,191,36,.9);animation:starSpark 1s cubic-bezier(.16,.84,.44,1) forwards;will-change:transform,opacity}
+@keyframes starSpark{0%{transform:translate(-50%,-50%) scale(.4) rotate(0deg);opacity:1}70%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(var(--sc)) rotate(var(--rot));opacity:0}}
+@media(prefers-reduced-motion:reduce){.star-spark{display:none}}
+</style>
+<script id="star-cta-fx-js">
+(function(){var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced)return;
+function burst(x,y,n,power){for(var i=0;i<n;i++){var s=document.createElement('span');s.className='star-spark';s.textContent='★';
+var a=Math.random()*Math.PI*2,d=(30+Math.random()*power);s.style.left=x+'px';s.style.top=y+'px';
+s.style.fontSize=(10+Math.random()*16)+'px';s.style.setProperty('--dx',Math.cos(a)*d+'px');
+s.style.setProperty('--dy',(Math.sin(a)*d-46)+'px');s.style.setProperty('--sc',(0.7+Math.random()*0.9).toFixed(2));
+s.style.setProperty('--rot',(Math.random()*260-130)+'deg');document.body.appendChild(s);
+setTimeout(function(el){el.remove()},1050,s)}}
+var last=0;
+document.addEventListener('pointerover',function(e){var b=e.target.closest&&e.target.closest('a.star-cta');if(!b)return;
+var now=Date.now();if(now-last<420)return;last=now;var r=b.getBoundingClientRect();
+burst(r.left+Math.random()*r.width,r.top+r.height/2,5,64)});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('a.star-cta');if(!b)return;
+burst(e.clientX||innerWidth/2,e.clientY||innerHeight/2,26,170)},{passive:true});
+})();
+</script>
+
+<style id="stats-fix">
+/* Stats: equal boxes, one type scale for every number (count-up spans inherit) */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;max-width:1020px;margin:38px auto 6px}
+.stat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:98px;padding:16px 10px;text-align:center}
+.stat b{font-size:30px;line-height:1.05;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat b span{font:inherit;color:inherit;letter-spacing:inherit;text-transform:none}
+.stat>span{font-size:11.5px;line-height:1.35;color:var(--faint);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+nav{flex-wrap:nowrap}nav a.nl{white-space:nowrap}@media(max-width:1100px){.brand small{display:none}nav a.nl{padding:8px 10px;font-size:14px}}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr;margin:26px 0 2px}.stat{min-height:88px}.stat b{font-size:27px}.stat:last-child{grid-column:1/-1}}
 </style>
 </body>
 </html>
