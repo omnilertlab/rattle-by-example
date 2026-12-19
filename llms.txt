@@ -19,7 +19,7 @@ Unverified. Nothing is claimed as compiled unless quoted from upstream.
 
 ## Interactive playground (10 lessons)
 
-https://rattle.omnilert.tech/#play — Three.js 3D proof trail covering:
+https://rattle.omnilert.tech/#play — "Break the Proof" game (9 broken programs, pick the patch that proves) plus 10 interactive lessons covering:
 1. Hello, proof — why Rattle exists
 2. Contracts — requires / ensures / #[total]
 3. Specs in AnTT — specs.larger, meaning vs code
