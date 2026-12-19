@@ -14,7 +14,7 @@
 
 **Rust, but the compiler asks you to prove it.**
 
-[Start here](#the-60-second-tour) · [Chapters](#chapters) · [Examples](examples/) · [Contribute](CONTRIBUTING.md) · [Official Rattle](https://github.com/anthropics/rattle)
+[Website](https://rattle.omnilert.tech) · [Start here](#the-60-second-tour) · [Chapters](#chapters) · [Examples](examples/) · [Contribute](CONTRIBUTING.md) · [Official Rattle](https://github.com/anthropics/rattle)
 
 </div>
 
