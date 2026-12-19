@@ -1,0 +1,13 @@
+{
+  "name": "Rattle by Example — Learn Rattle",
+  "short_name": "Rattle by Example",
+  "description": "Learn Anthropic's Rattle verified programming language example-first, with the Break the Proof interactive playground.",
+  "start_url": "/#play",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0a0906",
+  "theme_color": "#0a0906",
+  "icons": [
+    { "src": "logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

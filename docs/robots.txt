@@ -14,3 +14,9 @@ User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://rattle.omnilert.tech/sitemap.xml
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /

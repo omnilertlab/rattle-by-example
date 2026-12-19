@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Learn Rattle — What Is Rattle? Interactive Guide & Playground | Rattle by Example</title>
 <meta name="description" content="Learn Rattle, Anthropic's verified programming language: what Rattle is, contracts, AnTT specs and proofs — with a free interactive Break the Proof game, 10 chapters, cheat sheet and exercises for studying Rattle.">
 <meta name="theme-color" content="#0a0906">
@@ -11,16 +11,32 @@
 <meta property="og:description" content="Contracts, specs and machine-checked proofs, explained example-first. Sourced, illustrative or unverified — always labelled.">
 <meta property="og:url" content="https://rattle.omnilert.tech/">
 <meta property="og:site_name" content="Rattle by Example">
-<meta property="og:image" content="https://rattle.omnilert.tech/logo.svg"><meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://rattle.omnilert.tech/logo.svg"><meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rattle by Example — Rust, but the compiler asks you to prove it">
 <meta name="twitter:description" content="Learn Anthropic Rattle example-first: contracts, specs, proofs, cheat sheet and exercises.">
 <meta name="author" content="OmniLertLab">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="googlebot" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:locale" content="en_US">
+<meta property="og:image:alt" content="Rattle by Example logo — three ascending proof rings with a check mark">
+<meta property="og:image:type" content="image/svg+xml">
+<meta name="twitter:image" content="https://rattle.omnilert.tech/logo.svg">
+<meta name="twitter:image:alt" content="Rattle by Example — learn Anthropic Rattle by example">
+<link rel="alternate" hreflang="en" href="https://rattle.omnilert.tech/">
+<link rel="alternate" hreflang="x-default" href="https://rattle.omnilert.tech/">
+<link rel="manifest" href="site.webmanifest">
+<link rel="apple-touch-icon" href="logo.svg">
 <meta name="keywords" content="learn Rattle, what is Rattle, studying Rattle, Rattle tutorial, Anthropic Rattle, Rattle programming language, Rattle by example, formal verification, AnTT, contracts, proofs">
 <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt for AI assistants">
 <link rel="canonical" href="https://rattle.omnilert.tech/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Course","name":"Rattle by Example","description":"Learn Anthropic's Rattle verified programming language through tiny contracts, specs and machine-checked proofs.","url":"https://rattle.omnilert.tech/","provider":{"@type":"Organization","name":"OmniLertLab","url":"https://github.com/omnilertlab"},"isAccessibleForFree":true,"inLanguage":"en","about":["Rattle","Anthropic","formal verification","Rust","dependent types","proofs"]}
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://rattle.omnilert.tech/#website","url":"https://rattle.omnilert.tech/","name":"Rattle by Example","alternateName":["Learn Rattle","Rattle Playground","What is Rattle?"],"inLanguage":"en","publisher":{"@type":"Organization","name":"OmniLertLab","url":"https://github.com/omnilertlab"}},
+{"@type":"WebPage","@id":"https://rattle.omnilert.tech/#webpage","url":"https://rattle.omnilert.tech/","name":"Learn Rattle — What Is Rattle? Interactive Guide & Playground","description":"Learn Anthropic's Rattle verified programming language example-first: contracts, AnTT specs, proofs, a Break the Proof game, 10 chapters, cheat sheet and exercises.","isPartOf":{"@id":"https://rattle.omnilert.tech/#website"},"about":["Rattle programming language","Anthropic Rattle","formal verification","dependent types","AnTT"],"primaryImageOfPage":"https://rattle.omnilert.tech/logo.svg","inLanguage":"en"},
+{"@type":"LearningResource","name":"Rattle Playground — Break the Proof","url":"https://rattle.omnilert.tech/#play","learningResourceType":"interactive game and tutorial","educationalLevel":"beginner","isAccessibleForFree":true,"inLanguage":"en","teaches":["Rattle contracts","requires and ensures","proof obligations","ghost invariants","linear types","termination"],"about":"Anthropic Rattle"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Course","name":"Rattle by Example","description":"Learn Anthropic's Rattle verified programming language through tiny contracts, specs and machine-checked proofs.","url":"https://rattle.omnilert.tech/","provider":{"@type":"Organization","name":"OmniLertLab","url":"https://github.com/omnilertlab"},"isAccessibleForFree":true,"inLanguage":"en","about":["Rattle","Anthropic","formal verification","Rust","dependent types","proofs"],"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT2H"},"syllabusSections":[{"@type":"Syllabus","name":"Hello, proof"},{"@type":"Syllabus","name":"Contracts: requires, ensures, total"},{"@type":"Syllabus","name":"Specs in AnTT"},{"@type":"Syllabus","name":"Proofs and grind_qf"},{"@type":"Syllabus","name":"Operators and proof obligations"},{"@type":"Syllabus","name":"Ghost invariants and models"},{"@type":"Syllabus","name":"Linear types and panics"},{"@type":"Syllabus","name":"The honest limits"},{"@type":"Syllabus","name":"Cheat sheet and glossary"},{"@type":"Syllabus","name":"Exercises"}]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -475,6 +491,9 @@ the reason a research preview got <b>tens of thousands of stars</b> in days.</p>
 <p class="kicker reveal">// asked by every Rustacean</p>
 <h2 class="reveal d1">Fair questions.</h2>
 <div style="margin-top:30px">
+<details class="reveal"><summary>What is Rattle?</summary><p>Rattle is Anthropic's research programming language, released 17 December 2026. It looks like Rust, but functions carry <code>requires</code>/<code>ensures</code> contracts written in AnTT, Anthropic's dependent type theory, and the compiler must prove them before the code runs.</p></details>
+<details class="reveal"><summary>How do I learn Rattle?</summary><p>Start with the free interactive <a href="#play">Rattle Playground</a> above, then read the <a href="#chapters">10 example-first chapters</a>: contracts, specs, proofs, operators, ghost invariants, linear types, cheat sheet and exercises. Studying Rattle by touch beats reading about it.</p></details>
+<details class="reveal"><summary>What is AnTT in Rattle?</summary><p>AnTT is Anthropic's dependent type theory and proof language underneath Rattle. Specs such as <code>specs.larger</code> and contract clauses are written in AnTT, and tactics like <code>grind_qf</code> help discharge proof goals.</p></details>
 <details class="reveal"><summary>Is Rattle just Rust with extra steps?</summary><p>It looks like Rust on purpose — same shapes, familiar syntax. The new part is the contract: <code>requires</code> / <code>ensures</code> clauses written in AnTT, Anthropic's dependent type theory, that the compiler must prove before your code exists as bytes.</p></details>
 <details class="reveal"><summary>Can I run the examples in this guide?</summary><p>Not yet, and we say so on every file. The compiler targets x86-64 Linux and bootstrapping takes hours, so examples here are labelled Sourced, Illustrative or Unverified instead of pretending to compile. Honesty is the feature.</p></details>
 <details class="reveal"><summary>Should I use Rattle in production?</summary><p>No. Anthropic says so themselves: research preview, not maintained, known holes. Use it to learn how verified software feels — then bring that mindset back to the code you do ship.</p></details>
@@ -832,5 +851,96 @@ function finish(){
 const compileHandler=$("btpCompile").onclick;
 renderLevel();
 </script>
+
+<style id="mobile-first">
+/* Mobile-first layer (2026-12-19): fix grid min-content overflow, 44px touch
+   targets, one-row scrollable nav, thumb-reach game actions. */
+html{-webkit-text-size-adjust:100%}
+body{touch-action:manipulation}
+img,canvas,pre,table{max-width:100%}
+.play,.labels,.limits,.demos,.pg-grid,.chap{min-width:0}
+.play>*,.labels>*,.limits>*,.demos>*,.pg-grid>*,.chap>*{min-width:0}
+pre.code,.btp-code,.pg-code,.term{max-width:100%}
+.btp-attack{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:760px){
+ html{scroll-padding-top:64px}
+ .wrap{padding:0 16px}
+ #glow{display:none}
+ header{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,9,6,.96)}
+ nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:9px 0;gap:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ nav::-webkit-scrollbar{display:none}
+ .brand{flex:none;margin-right:4px;min-height:44px}
+ .brand small{display:none}
+ .brand img{width:34px;height:34px}
+ nav a.nl{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:10px 14px;font-size:14.5px}
+ .hero{padding:44px 0 24px}
+ #nodes{opacity:.3}
+ .pill{font-size:12.5px;padding:8px 13px;line-height:1.45;text-align:center;justify-content:center}
+ .stat b,.stat b span{font-size:27px}
+ h1{font-size:clamp(38px,11.5vw,54px);margin:20px 0 14px}
+ .sub{font-size:17px;text-align:left}
+ .cta{gap:10px;margin:26px 0 6px}
+ .btn{width:100%;justify-content:center;min-height:54px;padding:15px 18px;font-size:16px}
+ .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0 2px}
+ .stat{min-width:0;padding:13px 10px}
+ .stat:last-child{grid-column:1/-1}
+ .marquee{margin-top:34px;padding:12px 0}
+ section{padding:52px 0 4px}
+ h2{font-size:clamp(30px,8.6vw,40px)}
+ .lead{font-size:17px}
+ pre.code{padding:18px 16px;font-size:13.5px;line-height:1.7}
+ .proofbar{padding:16px}
+ .prove-btn{width:100%;min-height:54px;font-size:17px}
+ .obligations{width:100%}
+ .card,.label,.demo,.warn,.get{padding:22px 18px}
+ .chap{gap:14px;padding:18px 16px 18px 0}
+ .chap .num{width:48px;height:48px;font-size:18px}
+ .trail::before{left:23px}
+ .ops th,.ops td{padding:13px 14px;font-size:14.5px}
+ summary{min-height:52px;align-items:center;padding:16px 18px}
+ details p{padding:0 18px 18px}
+ .final{padding:64px 0 20px}
+ footer{padding:30px 0 calc(40px + env(safe-area-inset-bottom))}
+ /* Playground: game first, one thumb, no horizontal squeeze */
+ .pg{border-radius:20px;margin-top:26px}
+ .pg-top{padding:14px 16px}
+ .pg-top .hint{display:none}
+ .pg-tabs{flex-wrap:nowrap;overflow-x:auto;padding:12px 14px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .pg-tabs::-webkit-scrollbar{display:none}
+ .pg-tab{flex:none;min-height:44px;padding:10px 15px;font-size:14px}
+ .btp{padding:18px 16px 18px}
+ .btp-hud{gap:7px}
+ .btp-chip{font-size:12.5px;padding:7px 11px}
+ .btp-map{margin-bottom:16px}
+ .btp-seg{width:26px;height:26px;font-size:11.5px}
+ .btp h3{font-size:25px}
+ .btp-code{font-size:13px;line-height:1.7;padding:15px 14px}
+ .btp-patch{min-height:56px;padding:15px 16px;border-radius:14px}
+ .btp-patch code{font-size:13.5px;overflow-wrap:anywhere}
+ .btp-actions{display:grid;grid-template-columns:1fr auto;gap:10px;position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;background:rgba(13,11,7,.92);padding:10px;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+ .btp-compile{min-height:56px;width:100%;font-size:16.5px;padding:15px 14px}
+ .btp-actions .pg-btn{min-height:56px}
+ .btp-term{font-size:13.5px;padding:15px 16px;min-height:88px;overflow-wrap:anywhere}
+ .pg-panel{padding:22px 16px 20px}
+ .pg-panel h3{font-size:24px}
+ .pg-code{font-size:13px;padding:14px}
+ .pg-btn{min-height:48px;padding:12px 18px;font-size:15px}
+ .pg-row{flex-wrap:wrap}
+ .pg-row label{width:auto}
+ input[type=range]{min-height:44px;flex:1 1 140px}
+ .slider-row input[type=range]{min-height:44px}
+ .cell{width:40px;height:46px}
+ .pg-nav .pg-btn{flex:1}
+}
+@media(max-width:380px){
+ .brand span{font-size:15px}
+ .btp-seg{width:23px;height:23px}
+ .btp-chip{padding:6px 9px}
+ .stats{grid-template-columns:1fr 1fr}
+}
+@media(hover:none){
+ .card:hover,.label:hover,.demo:hover,.chap:hover{transform:none}
+}
+</style>
 </body>
 </html>
