@@ -1,0 +1,7 @@
+// Label: Illustrative — NOT compiled.
+// Rule from the guide: a main that uses println! must be #[unconfined],
+// because total code does no I/O. Exact main signature is inferred.
+#[unconfined]
+fn main() {
+    println!("Hello, proof!");
+}

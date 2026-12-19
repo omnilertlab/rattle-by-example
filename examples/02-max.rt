@@ -1,0 +1,8 @@
+// Label: Sourced — first contract in anthropics/rattle GUIDE.md.
+// specs.larger is defined in specs-larger.antt; proof in proofs-max.antt.
+#[total]
+pub fn max(x: u8, y: u8) -> u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x < y { y } else { x }
+}

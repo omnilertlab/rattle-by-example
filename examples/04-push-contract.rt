@@ -1,0 +1,4 @@
+// Label: Sourced — contract shape from GUIDE.md (body omitted upstream).
+// self.old = before the call, self.new = when the borrow ends.
+pub fn push(&mut self, value: T)
+    ensures { self.new ≡ self.old ++ [ value ] }
