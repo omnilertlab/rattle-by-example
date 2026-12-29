@@ -52,3 +52,15 @@ https://rattle.omnilert.tech/#play — "Break the Proof" game (9 broken programs
   tracer, Mathlib translation with 230,000+ theorems checked in AnTT,
   Linux booting on a formal x86 model.
 - Licence: Apache-2.0. Unofficial guide; Rattle is Anthropic's.
+
+## More from OmniLertLab
+
+Rattle by Example is published by OmniLertLab, an independent software lab
+focused on MCP trust and compliance APIs.
+
+- OmniLertLab: https://omnilert.tech/ — lab home, projects and releases
+- mcp-doctor — MCP config security scanner: https://mcp-doctor.omnilert.tech/
+  Scan Claude, Cursor, VS Code and Windsurf MCP configs for leaked secrets,
+  dangerous permissions, tool poisoning and schema drift, scored 0-100.
+  Install: npx @omnilertlab/mcp-doctor
+- Mehrshad Hamavandy, founder: https://mehrshad.cv/
